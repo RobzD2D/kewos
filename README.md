@@ -14,7 +14,8 @@ mentions-legales.html
 robots.txt, sitemap.xml, favicon.svg
 css/style.css         styles du site ; css/sousbock.css pour la page sous-bock
 js/main.js            comportements du site ; js/sousbock.js pour la page sous-bock
-images/               photos optimisées (WebP) ; images/partage.jpg pour les réseaux sociaux
+images/               photos optimisées (WebP, en 480/800/1200 px…) ; images/partage.jpg pour les réseaux sociaux
+scripts/              optim-images.js régénère images/ depuis Assets site/ (cd scripts && npm install && node optim-images.js)
 documents/            CV et book photos en PDF (liens dans Acting et sur la page casting)
 Assets site/          photos brutes, hors dépôt (.gitignore)
 ```
@@ -62,8 +63,8 @@ Les tampons s'abattent avec un léger rebond quand la ligne entre dans l'écran.
 ## Notes techniques
 
 - **Écran de choix** : au premier affichage de la page d'accueil, un écran plein cadre façon
-  « versus » demande de choisir entre Stand-up (`images/stand-up.jpg`) et Acting
-  (`images/acting.jpg`). Le choix fait défiler jusqu'à la section correspondante (`#accueil`
+  « versus » demande de choisir entre Stand-up (`images/stand-up-*.webp`) et Acting
+  (`images/acting-*.webp`). Le choix fait défiler jusqu'à la section correspondante (`#accueil`
   ou `#acting`) ; « Passer » ou <kbd>Échap</kbd> mène au stand-up par défaut. Le reste de la page
   est rendu inerte (`inert`) tant que l'écran est affiché, pour le clavier et les lecteurs d'écran.
   Il réapparaît à chaque chargement complet de la page (pas de mémorisation en local).

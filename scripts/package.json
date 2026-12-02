@@ -1,0 +1,8 @@
+{
+  "name": "kewos-scripts",
+  "private": true,
+  "description": "Outils locaux du site (pas de build Netlify) : node optim-images.js",
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

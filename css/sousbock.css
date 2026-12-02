@@ -62,7 +62,7 @@
   .sb-hero-glow{
     display:block;
     position:absolute; inset:0;
-    background:url("../images/affiche.webp") center 30% / cover no-repeat;
+    background:url("../images/affiche-480.webp") center 30% / cover no-repeat;
     filter:blur(56px) saturate(1.25) brightness(.38);
     transform:scale(1.2);
   }

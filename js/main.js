@@ -1,6 +1,6 @@
 /* =====================================================================
    KEWOS — comportements du site
-   0. Écran de choix (versus)  1. Images  2. Hero  3. En-tête
+   0. Écran de choix (versus)  2. Hero  3. En-tête
    4. Verre liquide  5. Menu mobile  6. Apparitions au scroll
    7. Lien actif  8. Vidéos  9. Formulaires  10. Année  11. Dates passées
    ===================================================================== */
@@ -64,28 +64,6 @@
     var firstChoice = versus.querySelector('.versus-choice');
     if (firstChoice) firstChoice.focus();
   }
-
-  /* ---------- 1. Images : on teste les extensions possibles ---------- */
-  // Permet de déposer hero-section.jpg, .png ou .webp sans toucher au code.
-  document.querySelectorAll('img[data-try]').forEach(function (img) {
-    var sources = img.getAttribute('data-try').split(',').map(function (s) { return s.trim(); });
-    var index = 0;
-
-    function next() {
-      index += 1;
-      if (index < sources.length) {
-        img.src = sources[index];
-      } else {
-        // Plus aucune piste : pixel transparent, le motif de secours prend le relais.
-        img.removeEventListener('error', next);
-        img.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-        if (img.parentElement) img.parentElement.classList.add('is-missing');
-      }
-    }
-
-    img.addEventListener('error', next);
-    if (img.complete && img.naturalWidth === 0) next();
-  });
 
   /* ---------- 2. Hero : entrée orchestrée une seule fois ---------- */
   var hero = document.querySelector('.hero');
