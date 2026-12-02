@@ -48,7 +48,7 @@ body{
   overflow-x:hidden;
 }
 
-img{ max-width:100%; display:block; }
+img{ max-width:100%; height:auto; display:block; }
 .nowrap{ white-space:nowrap; }
 a{ color:inherit; }
 button{ font:inherit; color:inherit; }
@@ -470,11 +470,6 @@ html.versus-locked,html.versus-locked body{ overflow:hidden; height:100%; }
   background:
     linear-gradient(to top, rgba(11,14,19,.94) 6%, rgba(11,14,19,.55) 38%, rgba(11,14,19,.15) 66%, rgba(11,14,19,.6) 100%),
     linear-gradient(to right, rgba(11,14,19,.6), rgba(11,14,19,0) 62%);
-}
-/* Filet de secours si l'image n'est pas encore posée dans le dossier */
-.hero-media.is-missing{
-  background:
-    repeating-linear-gradient(135deg, #10151C 0 22px, #0D1218 22px 44px);
 }
 
 .hero-body{
@@ -1136,13 +1131,13 @@ section[id]{ scroll-margin-top:6.5rem; }
   transition:color .3s, border-color .3s;
 }
 .footer-social a:hover,.footer-links a:hover{ color:#F6F2EA; border-color:currentColor; }
-.footer-social img{
+.footer-social svg{
   width:16px; height:16px;
   filter:brightness(0) invert(1);
   opacity:.75;
   transition:opacity .3s;
 }
-.footer-social a:hover img{ opacity:1; }
+.footer-social a:hover svg{ opacity:1; }
 .footer-legal{
   grid-column:1/-1;
   margin:1.5rem 0 0; padding-top:1.5rem;

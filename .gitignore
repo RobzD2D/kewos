@@ -8,3 +8,6 @@ Assets site/
 # Système
 .DS_Store
 Thumbs.db
+
+# Dépendances du script scripts/optim-images.js
+node_modules/
