@@ -1330,3 +1330,7 @@ section[id]{ scroll-margin-top:6.5rem; }
 @media (max-width:640px){
   .form-grid{ grid-template-columns:1fr; }
 }
+
+/* ------------------------------ 22. Admin de la date (admin.html) ------------------------------ */
+.form-light[hidden]{ display:none; }
+.admin-login{ max-width:440px; }
