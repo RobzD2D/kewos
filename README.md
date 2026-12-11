@@ -1,7 +1,8 @@
 # Site Kéwos – Employé Modèle
 
-Site statique, sans dépendance ni build, prévu pour Netlify (`/casting` sert `casting.html`,
-`404.html` est utilisée automatiquement).
+Site statique, sans build, prévu pour Netlify (`/casting` sert `casting.html`,
+`404.html` est utilisée automatiquement). Seule exception : la fonction Netlify des dates
+sous-bock (voir « Espace admin » plus bas), dont Netlify installe les dépendances (`package.json`).
 
 Prévisualisation locale : `node _local-server.js`, puis <http://localhost:5173/>.
 
@@ -9,6 +10,9 @@ Prévisualisation locale : `node _local-server.js`, puis <http://localhost:5173/
 index.html            accueil (spectacle, acting, dates, vidéos, espace pro)
 casting.html          formulaire pour les directeurs de casting
 sousbock.html         page du QR code des sous-bocks (non liée, non indexée) + horoscope
+promo.html            copie de sousbock.html sans l'horoscope (pubs)
+admin.html            espace de Kéwos pour les dates de sousbock et promo (js/admin.js)
+netlify/functions/    sousbock.mjs : lit et enregistre ces dates (Netlify Blobs)
 mentions-legales.html
 404.html              chemins absolus : s'affiche à n'importe quelle adresse
 robots.txt, sitemap.xml, favicon.svg
@@ -40,6 +44,26 @@ Assets site/          photos brutes, hors dépôt (.gitignore)
    `https://www.lekewos.fr/`. À modifier si le site part sur une autre adresse.
 3. **Durée du spectacle.** L'accueil indique 1 h 20, la page sous-bock 1 h 10 (reprise de
    l'ancienne page) : garder la bonne des deux.
+4. **Mot de passe de l'espace admin.** Dans Netlify : « Site configuration » → « Environment
+   variables » → ajouter `ADMIN_PASSWORD` (12 caractères au moins ; idéalement une suite de 20
+   caractères tirée au hasard, il n'y a pas de limite d'essais). Tant qu'elle manque, personne ne
+   peut se connecter. Après l'avoir changée, redéployer pour qu'elle soit prise en compte.
+
+## Espace admin : dates des pages sous-bock et promo
+
+Kéwos se connecte sur <https://www.lekewos.fr/admin> avec le mot de passe ci-dessus et y règle les
+dates (date et heure, ville, salle, adresse, billetterie, tarif, complet) et quelques textes.
+L'enregistrement est immédiat et **ne redéploie pas le site** (aucun crédit de déploiement) :
+`netlify/functions/sousbock.mjs` range les données dans Netlify Blobs et vide le cache du CDN.
+
+- Les deux pages chargent `/api/sousbock.js` puis `js/sousbock.js` remplit les éléments marqués
+  `data-sb` (titre, accroche, convocation, barre, horoscope, liens billetterie). La date mise en
+  avant est la première à venir qui n'est pas complète ; s'il n'y en a aucune, le titre devient
+  « Nouvelles dates bientôt » et les boutons de réservation disparaissent.
+- Le texte écrit dans le HTML ne sert que de secours (aperçu local avec `_local-server.js`, panne).
+- Les Deploy Previews partagent les données de la production : un enregistrement fait depuis un
+  aperçu modifie aussi le site en ligne.
+- Tests : `npm install` à la racine, puis `node --test scripts/sousbock.test.mjs`.
 
 ## Tenir le site à jour
 

@@ -1,0 +1,9 @@
+{
+  "name": "kewos",
+  "private": true,
+  "description": "Site statique ; seule la fonction netlify/functions/sousbock.mjs a des dépendances.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13",
+    "@netlify/cache": "^4.2.3"
+  }
+}
