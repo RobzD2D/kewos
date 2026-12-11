@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin des dates – Kéwos</title>
-<!-- Espace de Kéwos pour les dates des pages /sousbock et /promo (voir netlify/functions/sousbock.mjs).
+<title>Admin de la date – Kéwos</title>
+<!-- Espace de Kéwos pour la date mise en avant par /sousbock et /promo (voir netlify/functions/sousbock.mjs).
      Mot de passe : variable d'environnement ADMIN_PASSWORD dans Netlify. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F3043'/%3E%3Cpath d='M11 8v16M22 8l-9 8.5L22 24' fill='none' stroke='%23DF8038' stroke-width='4' stroke-linecap='square'/%3E%3C/svg%3E" type="image/svg+xml">
@@ -19,8 +19,8 @@
   <section class="section">
     <div class="wrap">
       <p class="legal-kicker">Espace Kéwos</p>
-      <h1 class="section-title">Les dates du sous-bock</h1>
-      <p class="casting-intro">Ce que vous enregistrez ici s'affiche tout de suite sur <a href="/sousbock" target="_blank">/sousbock</a> et <a href="/promo" target="_blank">/promo</a>. Les pages mettent en avant la première date à venir qui n'est pas complète ; les dates passées disparaissent d'elles-mêmes le lendemain.</p>
+      <h1 class="section-title">La date du sous-bock</h1>
+      <p class="casting-intro">Les pages <a href="/sousbock" target="_blank">/sousbock</a> et <a href="/promo" target="_blank">/promo</a> font la promo d'une seule date&nbsp;: celle que vous saisissez ici. Elle s'affiche dès que vous enregistrez. Une fois la date passée, les pages annoncent «&nbsp;Nouvelles dates bientôt&nbsp;» jusqu'à ce que vous en saisissiez une autre.</p>
 
       <form class="form-light admin-login" id="login">
         <label class="field">
@@ -35,9 +35,37 @@
 
       <form class="form-light" id="editeur" hidden>
         <fieldset>
-          <legend>01 · Les dates</legend>
-          <div id="dates"></div>
-          <button class="btn btn-line" type="button" id="ajouter">Ajouter une date</button>
+          <legend>01 · La date</legend>
+          <div class="form-grid">
+            <label class="field">
+              <span>Date et heure <span class="req">*</span></span>
+              <input type="datetime-local" name="quand" required>
+            </label>
+            <label class="field">
+              <span>Ville <span class="req">*</span></span>
+              <input type="text" name="ville" required maxlength="60" placeholder="Lille">
+            </label>
+            <label class="field">
+              <span>Salle <span class="req">*</span></span>
+              <input type="text" name="salle" required maxlength="80" placeholder="Le Spotlight">
+            </label>
+            <label class="field">
+              <span>Département</span>
+              <input type="text" name="dep" maxlength="5" placeholder="59">
+            </label>
+            <label class="field field-full">
+              <span>Adresse</span>
+              <input type="text" name="adresse" maxlength="150" placeholder="100 rue Léon Gambetta">
+            </label>
+            <label class="field field-full">
+              <span>Lien billetterie <small>(sans lien, les boutons « Réserver » sont masqués)</small></span>
+              <input type="url" name="billetterie" maxlength="500" placeholder="https://…">
+            </label>
+            <label class="field">
+              <span>Tarif</span>
+              <input type="text" name="tarif" maxlength="100" placeholder="20 €, étudiants 16 €">
+            </label>
+          </div>
         </fieldset>
 
         <fieldset>
@@ -71,45 +99,6 @@
   </section>
 </main>
 
-<template id="modeleDate">
-  <div class="admin-date">
-    <div class="form-grid">
-      <label class="field">
-        <span>Date et heure <span class="req">*</span></span>
-        <input type="datetime-local" data-k="quand" required>
-      </label>
-      <label class="field">
-        <span>Ville <span class="req">*</span></span>
-        <input type="text" data-k="ville" required maxlength="60" placeholder="Lille">
-      </label>
-      <label class="field">
-        <span>Salle <span class="req">*</span></span>
-        <input type="text" data-k="salle" required maxlength="80" placeholder="Le Spotlight">
-      </label>
-      <label class="field">
-        <span>Département</span>
-        <input type="text" data-k="dep" maxlength="5" placeholder="59">
-      </label>
-      <label class="field field-full">
-        <span>Adresse</span>
-        <input type="text" data-k="adresse" maxlength="150" placeholder="100 rue Léon Gambetta">
-      </label>
-      <label class="field field-full">
-        <span>Lien billetterie</span>
-        <input type="url" data-k="billetterie" maxlength="500" placeholder="https://…">
-      </label>
-      <label class="field">
-        <span>Tarif</span>
-        <input type="text" data-k="tarif" maxlength="100" placeholder="20 €, étudiants 16 €">
-      </label>
-      <label class="check">
-        <input type="checkbox" data-k="complet">
-        <span>Complet</span>
-      </label>
-    </div>
-    <button class="btn btn-line" type="button" data-supprimer>Supprimer cette date</button>
-  </div>
-</template>
 
 <script src="/api/sousbock.js"></script>
 <script src="js/admin.js"></script>

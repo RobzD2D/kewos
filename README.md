@@ -11,8 +11,8 @@ index.html            accueil (spectacle, acting, dates, vidéos, espace pro)
 casting.html          formulaire pour les directeurs de casting
 sousbock.html         page du QR code des sous-bocks (non liée, non indexée) + horoscope
 promo.html            copie de sousbock.html sans l'horoscope (pubs)
-admin.html            espace de Kéwos pour les dates de sousbock et promo (js/admin.js)
-netlify/functions/    sousbock.mjs : lit et enregistre ces dates (Netlify Blobs)
+admin.html            espace de Kéwos pour la date de sousbock et promo (js/admin.js)
+netlify/functions/    sousbock.mjs : lit et enregistre cette date (Netlify Blobs)
 mentions-legales.html
 404.html              chemins absolus : s'affiche à n'importe quelle adresse
 robots.txt, sitemap.xml, favicon.svg
@@ -49,17 +49,18 @@ Assets site/          photos brutes, hors dépôt (.gitignore)
    caractères tirée au hasard, il n'y a pas de limite d'essais). Tant qu'elle manque, personne ne
    peut se connecter. Après l'avoir changée, redéployer pour qu'elle soit prise en compte.
 
-## Espace admin : dates des pages sous-bock et promo
+## Espace admin : la date des pages sous-bock et promo
 
-Kéwos se connecte sur <https://www.lekewos.fr/admin> avec le mot de passe ci-dessus et y règle les
-dates (date et heure, ville, salle, adresse, billetterie, tarif, complet) et quelques textes.
-L'enregistrement est immédiat et **ne redéploie pas le site** (aucun crédit de déploiement) :
-`netlify/functions/sousbock.mjs` range les données dans Netlify Blobs et vide le cache du CDN.
+Ces deux pages font la promo d'une seule date. Kéwos se connecte sur <https://www.lekewos.fr/admin>
+avec le mot de passe ci-dessus et y règle cette date (date et heure, ville, salle, département,
+adresse, billetterie, tarif) et quelques textes. L'enregistrement est immédiat et **ne redéploie
+pas le site** (aucun crédit de déploiement) : `netlify/functions/sousbock.mjs` range les données
+dans Netlify Blobs et vide le cache du CDN.
 
 - Les deux pages chargent `/api/sousbock.js` puis `js/sousbock.js` remplit les éléments marqués
-  `data-sb` (titre, accroche, convocation, barre, horoscope, liens billetterie). La date mise en
-  avant est la première à venir qui n'est pas complète ; s'il n'y en a aucune, le titre devient
-  « Nouvelles dates bientôt » et les boutons de réservation disparaissent.
+  `data-sb` (titre, accroche, convocation, barre, horoscope, liens billetterie). Le lendemain de la
+  date, le titre devient « Nouvelles dates bientôt » et les boutons de réservation disparaissent,
+  jusqu'à ce qu'une nouvelle date soit saisie. Sans lien billetterie, les boutons sont masqués.
 - Le texte écrit dans le HTML ne sert que de secours (aperçu local avec `_local-server.js`, panne).
 - Les Deploy Previews partagent les données de la production : un enregistrement fait depuis un
   aperçu modifie aussi le site en ligne.

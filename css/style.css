@@ -1331,8 +1331,6 @@ section[id]{ scroll-margin-top:6.5rem; }
   .form-grid{ grid-template-columns:1fr; }
 }
 
-/* ------------------------------ 22. Admin des dates (admin.html) ------------------------------ */
+/* ------------------------------ 22. Admin de la date (admin.html) ------------------------------ */
 .form-light[hidden]{ display:none; }
 .admin-login{ max-width:440px; }
-.admin-date{ padding-bottom:1.6rem; margin-bottom:1.6rem; border-bottom:1px dashed var(--encre-30); }
-.admin-date > .btn{ margin-top:1rem; }

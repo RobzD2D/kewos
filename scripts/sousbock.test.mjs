@@ -10,26 +10,24 @@ import handler, { DEFAUT, nettoyer, motDePasseOk } from '../netlify/functions/so
 
 const date = (champs) => ({ quand: '2027-03-04T20:00', ville: 'Brive', salle: "L'Improviste", ...champs });
 
-test('nettoyer : garde les champs attendus et trie par date', () => {
+test('nettoyer : garde les champs attendus, nettoie les espaces', () => {
   assert.deepEqual(nettoyer(DEFAUT), DEFAUT);
-  const propre = nettoyer({ dates: [date({ quand: '2027-05-01T20:00' }), date({ intrus: 'x', complet: 'oui' })], accroche: '  Salut  ' });
-  assert.deepEqual(propre.dates.map((d) => d.quand), ['2027-03-04T20:00', '2027-05-01T20:00']);
-  assert.equal(propre.dates[0].intrus, undefined);
-  assert.equal(propre.dates[0].complet, false);
+  const propre = nettoyer(date({ intrus: 'x', accroche: '  Salut  ' }));
+  assert.equal(propre.intrus, undefined);
   assert.equal(propre.accroche, 'Salut');
+  assert.equal(propre.tarif, '');
 });
 
 test('nettoyer : refuse les données invalides', () => {
   for (const [entree, attendu] of [
-    [null, /Liste de dates/],
-    [{ dates: Array(51).fill(date()) }, /50 au maximum/],
-    [{ dates: [date({ quand: '4 mars' })] }, /date et l'heure/],
-    [{ dates: [date({ quand: '2027-13-40T20:00' })] }, /date et l'heure/],
-    [{ dates: [date({ ville: '' })] }, /ville et la salle/],
-    [{ dates: [date({ billetterie: 'http://exemple.fr' })] }, /https/],
-    [{ dates: [date({ billetterie: 'javascript:alert(1)' })] }, /https/],
-    [{ dates: [date({ tarif: 'x'.repeat(101) })] }, /tarif : 100 caractères/],
-    [{ dates: [], accroche: 42 }, /phrase sous le titre/],
+    [null, /date et l'heure/],
+    [date({ quand: '4 mars' }), /date et l'heure/],
+    [date({ quand: '2027-13-40T20:00' }), /date et l'heure/],
+    [date({ ville: '' }), /ville et la salle/],
+    [date({ billetterie: 'http://exemple.fr' }), /https/],
+    [date({ billetterie: 'javascript:alert(1)' }), /https/],
+    [date({ tarif: 'x'.repeat(101) }), /tarif : 100 caractères/],
+    [date({ accroche: 42 }), /phrase sous le titre/],
   ]) assert.throws(() => nettoyer(entree), attendu);
 });
 
@@ -63,10 +61,10 @@ test('fonction : lecture, refus et enregistrement avec un stockage Blobs local',
     assert.equal((await appel('POST', { password: 'faux' })).status, 401);
     assert.equal((await appel('POST', { password: 'un-mot-de-passe-long' })).status, 204);
     assert.equal((await appel('PUT', { password: 'faux', donnees: DEFAUT })).status, 401);
-    assert.equal((await appel('PUT', { password: 'un-mot-de-passe-long', donnees: { dates: [date({ ville: '' })] } })).status, 400);
+    assert.equal((await appel('PUT', { password: 'un-mot-de-passe-long', donnees: date({ ville: '' }) })).status, 400);
     assert.equal((await appel('DELETE')).status, 405);
 
-    const nouvelles = { dates: [date({ billetterie: 'https://www.billetweb.fr/kewos' })], duree: '1 h 15', accroche: '', convocTitre: 'À Brive !', convocTexte: '' };
+    const nouvelles = date({ billetterie: 'https://www.billetweb.fr/kewos', duree: '1 h 15', convocTitre: 'À Brive !' });
     assert.equal((await appel('PUT', { password: 'un-mot-de-passe-long', donnees: nouvelles })).status, 200);
     assert.deepEqual((await lire()).donnees, nettoyer(nouvelles));
   } finally {
