@@ -11,17 +11,17 @@ const CLE = 'date'; // une seule date ; l'ancienne clé « donnees » (liste de 
 
 // Contenu servi tant que rien n'a été enregistré depuis /admin (celui des pages au moment de la mise en place).
 export const DEFAUT = {
-  quand: '2026-12-09T21:00',
-  ville: 'Lille',
-  dep: '59',
-  salle: 'Le Spotlight',
-  adresse: '100 rue Léon Gambetta',
-  billetterie: 'https://billetterie-spotlight.mapado.com/event/693629-kewos-employe-modele?eventDate=2679991',
-  tarif: '20 €, étudiants 16 €',
+  quand: '2027-02-11T20:30',
+  ville: 'Mulhouse',
+  dep: '68',
+  salle: 'L’Entrepôt',
+  adresse: '50 rue du Nordfeld',
+  billetterie: 'https://www.lentrepot.org/kewos/',
+  tarif: '23 €, CE 22 €, moins de 25 ans 16 €',
   duree: '1 h 10',
-  accroche: 'Ribeauvillé affiche déjà complet : prochain arrêt, le Nord.',
-  convocTitre: 'On vous attend au Spotlight',
-  convocTexte: "Ribeauvillé, c'est complet deux soirs de suite. Il reste des places à Lille.",
+  accroche: 'Ribeauvillé affiche déjà complet : prochain arrêt, Mulhouse.',
+  convocTitre: 'On vous attend à L’Entrepôt',
+  convocTexte: "Ribeauvillé, c'est complet deux soirs de suite. Il reste des places à Mulhouse.",
 };
 
 // Champs texte : [longueur maximale, nom dans les messages d'erreur]
