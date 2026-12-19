@@ -11,17 +11,17 @@ const CLE = 'date'; // une seule date ; l'ancienne clé « donnees » (liste de 
 
 // Contenu servi tant que rien n'a été enregistré depuis /admin (celui des pages au moment de la mise en place).
 export const DEFAUT = {
-  quand: '2027-02-11T20:30',
-  ville: 'Mulhouse',
+  quand: '2027-10-01T20:30',
+  ville: 'Ribeauvillé',
   dep: '68',
-  salle: 'L’Entrepôt',
-  adresse: '50 rue du Nordfeld',
-  billetterie: 'https://www.lentrepot.org/kewos/',
-  tarif: '23 €, CE 22 €, moins de 25 ans 16 €',
+  salle: 'La Salle du Parc',
+  adresse: '3 route de Guémar',
+  billetterie: 'https://billetterie-leparc.mapado.com/event/875561-kewos-employe-modele',
+  tarif: '15 €, réduit 10 €, moins de 12 ans 8 €',
   duree: '1 h 10',
-  accroche: 'Ribeauvillé affiche déjà complet : prochain arrêt, Mulhouse.',
-  convocTitre: 'On vous attend à L’Entrepôt',
-  convocTexte: "Ribeauvillé, c'est complet deux soirs de suite. Il reste des places à Mulhouse.",
+  accroche: 'Complet en janvier, Kéwos revient en octobre.',
+  convocTitre: 'On vous attend à Ribeauvillé',
+  convocTexte: 'Les deux soirs de janvier sont complets. Il reste des places en octobre.',
 };
 
 // Champs texte : [longueur maximale, nom dans les messages d'erreur]
