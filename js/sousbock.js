@@ -21,7 +21,8 @@
     var next = at >= today ? data : null; // une date passée disparaît le lendemain
     var resa = next && next.billetterie;
 
-    var fr = function (opts) { return at.toLocaleDateString('fr-FR', opts); };
+    // Les navigateurs écrivent « 1 octobre » : on rétablit « 1er ».
+    var fr = function (opts) { return at.toLocaleDateString('fr-FR', opts).replace(/\b1 /, '1er '); };
     var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
     var heure = +p[3] + 'h' + (p[4] === '00' ? '' : p[4]);
     var nbsp = function (s) { return s.replace(/ ([:;!?€»])/g, ' $1').replace(/« /g, '« '); };
